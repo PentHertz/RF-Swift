@@ -12,7 +12,7 @@ go 1.27.4
 // then run `go mod tidy`.
 
 require (
-	filippo.io/age v1.3.2
+	filippo.io/age v1.4.0
 	github.com/moby/moby/client v0.6.3
 	github.com/sigstore/sigstore-go v1.4.1
 	github.com/wailsapp/wails/v2 v2.17.1
