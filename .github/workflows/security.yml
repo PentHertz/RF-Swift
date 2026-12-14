@@ -51,7 +51,7 @@ jobs:
         run: gosec -no-fail -fmt sarif -out "$GITHUB_WORKSPACE/gosec.sarif" ./...
 
       - name: Upload gosec SARIF
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         # Best effort: code scanning upload needs security-events:write, which a
         # PR from a fork does not get. Never fail the job on the upload itself.
         continue-on-error: true
