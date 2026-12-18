@@ -47,6 +47,31 @@ for bad in "" "4.0.1/../evil" '$(reboot)' "4.0.1 rm" "v4;id"; do
   fi
 done
 
+# --- Arch detection: an installed pacman does not make the host Arch --------
+# (Fedora packages pacman; arch-install-scripts pulls it in. The installer then
+# ran `sudo pacman` on Fedora instead of dnf.) Checked for both copies of the
+# function: the installer's and scripts/common.sh's.
+for lib in get_rfswift.sh scripts/common.sh; do
+  (
+    . "$ROOT/$lib" >/dev/null
+    command_exists() { [ "$1" = pacman ]; }
+    RFSWIFT_ETC="$tmp/etc"; mkdir -p "$RFSWIFT_ETC"
+    : > "$RFSWIFT_ETC/pacman.conf"
+    for release in 'ID=fedora' 'ID=ubuntu\nID_LIKE=debian' 'ID=research' 'ID=fedora\nVARIANT_ID=arch'; do
+      printf "$release\n" > "$RFSWIFT_ETC/os-release"
+      if is_arch_linux; then echo "$lib: pacman made '$release' look like Arch" >&2; exit 1; fi
+    done
+    for release in 'ID=arch' 'ID="arch"' 'ID=manjaro\nID_LIKE=arch' 'ID=cachyos\nID_LIKE="arch"'; do
+      printf "$release\n" > "$RFSWIFT_ETC/os-release"
+      is_arch_linux || { echo "$lib: '$release' was not detected as Arch" >&2; exit 1; }
+    done
+    rm -f "$RFSWIFT_ETC/os-release"
+    is_arch_linux || { echo "$lib: pacman fallback without os-release failed" >&2; exit 1; }
+    rm -f "$RFSWIFT_ETC/pacman.conf"
+    if is_arch_linux; then echo "$lib: detected Arch without any evidence" >&2; exit 1; fi
+  )
+done
+
 # --- Native package flow guards and package naming ---------------------------
 # The dev channel must never take the native-package path (prerelease versions
 # are tilde-mangled in package filenames).
