@@ -156,22 +156,24 @@ check_xhost() {
 
 # Enhanced Arch Linux detection function
 is_arch_linux() {
-  # Primary check: /etc/arch-release file
-  if [ -f /etc/arch-release ]; then
+  # RFSWIFT_ETC lets the installer test suite point at a fake /etc.
+  local etc_dir="${RFSWIFT_ETC:-/etc}"
+
+  # Primary check: arch-release file
+  if [ -f "$etc_dir/arch-release" ]; then
     return 0
   fi
-  
-  # Secondary check: /etc/os-release contains Arch
-  if [ -f /etc/os-release ] && grep -qi "^ID=arch" /etc/os-release; then
-    return 0
+
+  # Secondary check: os-release names Arch or a derivative (ID_LIKE=arch).
+  # When the file exists its answer is final: other distributions package
+  # pacman too (Fedora's arch-install-scripts depends on it).
+  if [ -r "$etc_dir/os-release" ]; then
+    grep -qiE '^(ID|ID_LIKE)=.*\barch\b' "$etc_dir/os-release"
+    return
   fi
-  
-  # Tertiary check: pacman command exists and /etc/pacman.conf exists
-  if command_exists pacman && [ -f /etc/pacman.conf ]; then
-    return 0
-  fi
-  
-  return 1
+
+  # Last resort, without os-release: pacman command and its configuration
+  command_exists pacman && [ -f "$etc_dir/pacman.conf" ]
 }
 
 # Enhanced Steam Deck detection
