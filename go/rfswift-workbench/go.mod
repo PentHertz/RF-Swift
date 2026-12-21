@@ -15,7 +15,7 @@ require (
 	filippo.io/age v1.3.2
 	github.com/moby/moby/client v0.6.3
 	github.com/sigstore/sigstore-go v1.4.1
-	github.com/wailsapp/wails/v2 v2.17.1
+	github.com/wailsapp/wails/v2 v2.17.3
 	golang.org/x/sys v0.50.0
 	penthertz/rfswift v0.0.0
 )
