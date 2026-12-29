@@ -87,7 +87,7 @@ Prefer the CLI for development (hot reload)? Install it and it will be used
 automatically:
 
 ```
-go install github.com/wailsapp/wails/v2/cmd/wails@v2.15.0   # adds $(go env GOPATH)/bin to PATH
+go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.6   # adds $(go env GOPATH)/bin to PATH
 wails doctor                                                # check the webview toolchain
 wails dev -tags webkit2_41                                  # hot-reload dev
 ```
