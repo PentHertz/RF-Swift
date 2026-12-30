@@ -50,7 +50,7 @@ RF Swift builds you a **complete hardware and RF security lab in seconds** - on 
 
 Unlike traditional approaches that force you to sacrifice your primary OS, RF Swift brings **200+ RF, hardware and security tools** to your existing environment, as containers or as native Nix environments - on Linux, Windows and macOS, across x86_64, ARM64 and RISC-V64. 🏠 On Linux and macOS the native environments come in two flavours: as your user with your files and devices, or **isolated** in a jail (bubblewrap on Linux, Seatbelt on macOS) that hides your home and the host filesystem while the radios, the display and the network keep working.
 
-> **🆕 v4.0 "Nucleus"** (current release v4.1.1) - a native **Nix engine** that runs the tool sets without containers, the **RF Swift Workbench** desktop GUI for assessments, a **remote agent** to drive a lab machine from your laptop over mutual TLS, an **AI assistant** bridged into missions, a resource-first CLI with the old commands kept, built-in **security audits**, and native packages and installers for the three operating systems. See [What's new in v4.0](#-whats-new-in-v40-nucleus).
+> **🆕 v4.0 "Nucleus"** (current release v4.2.0) - a native **Nix engine** that runs the tool sets without containers, the **RF Swift Workbench** desktop GUI for assessments, a **remote agent** to drive a lab machine from your laptop over mutual TLS, an **AI assistant** bridged into missions, a resource-first CLI with the old commands kept, built-in **security audits**, and native packages and installers for the three operating systems. See [What's new in v4.0](#-whats-new-in-v40-nucleus).
 
 ### ⚡ What a lab looks like in 2026
 
@@ -370,7 +370,7 @@ rfswift host qubes setup             # apply (one sudo call)
 
 ## 📥 Install
 
-Current release: **v4.1.1**. Every artifact below comes from the [releases page](https://github.com/PentHertz/RF-Swift/releases); the script downloads from there too.
+Current release: **v4.2.0**. Every artifact below comes from the [releases page](https://github.com/PentHertz/RF-Swift/releases); the script downloads from there too.
 
 | Platform | Ways to install |
 |---|---|

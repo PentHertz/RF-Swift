@@ -1974,7 +1974,7 @@ get_latest_release() {
   fi
 
   # Default version as fallback
-  DEFAULT_VERSION="4.1.1"
+  DEFAULT_VERSION="4.2.0"
   VERSION="${DEFAULT_VERSION}"  # Initialize with default
   
   # First try: Use GitHub API with a proper User-Agent to avoid rate limiting issues

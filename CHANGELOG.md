@@ -4,7 +4,7 @@ All notable changes to RF Swift are recorded here. The format is based on
 Keep a Changelog (https://keepachangelog.com), and the project aims to follow
 semantic versioning. Dates are ISO-8601 (YYYY-MM-DD).
 
-## [Unreleased]
+## [12-29-2026] - v4.2.0
 
 ### Added
 
@@ -59,6 +59,14 @@ semantic versioning. Dates are ISO-8601 (YYYY-MM-DD).
 
 ### Fixed
 
+- Installer: on a host that is not Arch but has pacman installed (Fedora pulls it in
+  with `arch-install-scripts`), `get_rfswift.sh` detected Arch and ran `sudo pacman`,
+  trying to install Arch's core packages, instead of using `dnf` and the RPM
+  ([#91](https://github.com/PentHertz/RF-Swift/issues/91)). `/etc/os-release` (`ID`,
+  `ID_LIKE`) now decides, and pacman is only looked at when that file is missing; the
+  same fix applies to `scripts/common.sh`. Contributed by @Mcpineapple (#92).
+- Installer: the version used when the latest release cannot be looked up was
+  still 3.0.1; it is now the current release.
 - CI: a transient error from the Go module proxy or checksum database (for example
   an HTTP/2 `stream error ... INTERNAL_ERROR` from sum.golang.org) failed the
   modules audit while it built osv-scanner, and could fail any job that installs a
@@ -83,7 +91,19 @@ semantic versioning. Dates are ISO-8601 (YYYY-MM-DD).
   no longer change a finding the operator wrote or edited; `save_finding`
   used to replace any finding with the same ID and accept any status.
 
-- Dependencies: `golang.org/x/crypto` and the moby group bumped (Dependabot).
+- Go 1.27.5 (was 1.27.4), which fixes four standard-library vulnerabilities that
+  govulncheck reported as reachable from RF Swift: GO-2026-7052 and GO-2026-7051
+  (excessive CPU use in HTTP/2 trailers and IDNA processing), GO-2026-7049 (an
+  HTTP/2 connection through an HTTPS proxy pooled under the target's authority)
+  and GO-2026-7038 (memory use from unused JSON decoding errors).
+- Dependencies: `golang.org/x/net` 0.65.0 (fixes GO-2026-7051 and GO-2026-7052 in
+  the module), `golang.org/x/crypto` 0.62.0 and the rest of the golang.org/x group,
+  the moby client 0.6.4 and API 1.57.1, lipgloss 1.1.1, go-keyring 0.2.9, age 1.4.0,
+  sigstore-go 1.4.2, and Wails 2.17.6 (Linux drag-and-drop and two macOS crash
+  fixes; the Wails CLI used by the builds follows). `youmark/pkcs8` takes upstream's
+  fix that returns an error, instead of panicking, on an encrypted key with a
+  malformed IV or ciphertext length (used when the remote agent reads its keys).
+  This supersedes the open Dependabot pull requests.
 
 ## [11-12-2026] - v4.1.1
 
